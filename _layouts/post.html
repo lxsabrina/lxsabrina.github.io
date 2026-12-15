@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="wrap post">
   <header class="post-head">
-    <p class="post-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% if page.tags.size > 0 %}<span class="post-tags">{% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</span>{% endif %}</p>
+    <p class="post-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time><a href="{{ '/stats/' | relative_url }}#{{ page.url | escape }}">PV <span data-page-pv>—</span></a>{% if page.tags.size > 0 %}<span class="post-tags">{% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</span>{% endif %}</p>
     <h1 class="post-title">{{ page.title }}</h1>
     {% if page.subtitle %}<p class="post-sub">{{ page.subtitle }}</p>{% endif %}
     {% if page.en_url %}<p class="post-lang"><a href="{{ page.en_url | relative_url }}" hreflang="en">English edition</a></p>{% endif %}

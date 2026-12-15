@@ -1,0 +1,32 @@
+---
+layout: default
+title: Page views
+permalink: /stats/
+lang: en
+sitemap: false
+---
+<section class="wrap page" id="pv-monitor">
+  <header class="page-head">
+    <h1 class="page-title">Page views</h1>
+    <p class="page-sub">Cumulative views since tracking began. English and Chinese editions are counted separately.</p>
+  </header>
+  <label for="pv-path">Page</label>
+  <select id="pv-path" style="display:block;width:100%;font:inherit;color:inherit;background:transparent;padding:10px;margin:8px 0">
+    <option value="/">Home</option>
+    <option value="/writing/">Writing</option>
+    <option value="/about/">About</option>
+    {% for post in site.posts %}
+    <option value="{{ post.url | escape }}">{{ post.title | escape }}</option>
+    {% if post.en_url %}<option value="{{ post.en_url | escape }}">EN · {{ post.title_en | default: post.title | escape }}</option>{% endif %}
+    {% endfor %}
+  </select>
+  <a id="pv-link" href="/" style="overflow-wrap:anywhere">/</a>
+  <div style="display:flex;flex-wrap:wrap;gap:2rem;margin:2rem 0;font-variant-numeric:tabular-nums">
+    <div>All pages<strong class="page-title" style="display:block" data-site-pv>—</strong><small id="site-change"></small></div>
+    <div>Selected page<strong class="page-title" style="display:block" data-page-pv>—</strong><small id="page-change"></small></div>
+  </div>
+  <button id="pv-refresh" type="button" style="padding:6px 14px;cursor:pointer">Refresh</button>
+  <span id="pv-status" role="status">Waiting for data</span>
+  <p class="page-sub">Updates every minute while visible. Checking these numbers does not add views.</p>
+  <p class="page-sub">Counts use <a href="https://bsz.saop.cc/" rel="noreferrer">不蒜子.rs</a>. The service receives your IP and the public page path. Requests omit cookies, URL queries and fragments. Blocked requests may cause undercounting.</p>
+</section>

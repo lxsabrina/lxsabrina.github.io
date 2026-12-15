@@ -43,7 +43,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <p>Zhang Xian, Beijing</p>
+      <p>Zhang Xian, Beijing · <a href="{{ '/stats/' | relative_url }}">Site PV <span data-site-pv>—</span></a></p>
       <p>
         <a href="mailto:{{ site.email }}">{{ site.email }}</a>
         <span class="sep" aria-hidden="true">/</span>
@@ -61,5 +61,6 @@
       }).catch(function () {});
     }
   </script>
+  <script defer src="{{ '/assets/js/pv.js' | relative_url }}"></script>
 </body>
 </html>
